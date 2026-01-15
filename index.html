@@ -1,0 +1,119 @@
+from IPython.display import HTML, display
+
+html = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Mobile Phone Store UI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:#f5f6f8;display:flex;justify-content:center;padding:20px}
+.app{width:390px;background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.08);overflow:hidden;position:relative}
+.page{padding:20px;transition:.4s ease}
+.hidden{display:none}
+
+/* PAGE 1 */
+.list{display:flex;flex-direction:column;gap:20px}
+.phone-card{border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:.3s}
+.phone-card img{width:100%;display:block}
+.phone-card.active{box-shadow:0 0 0 3px #6aa9ff}
+
+/* PAGE 2 */
+.phone-big{width:100%;border-radius:32px;box-shadow:0 15px 40px rgba(0,0,0,.12)}
+.storage{display:flex;gap:12px;margin:20px 0}
+.pill{flex:1;padding:14px;border-radius:20px;background:#f1f2f4;text-align:center;font-weight:600;transition:.3s}
+.pill.active{background:#e0ecff;box-shadow:0 0 0 2px #6aa9ff}
+.slider-wrap{margin:20px 0}
+.slider-value{text-align:center;font-size:32px;font-weight:700;margin-bottom:10px}
+input[type=range]{width:100%}
+button{width:100%;padding:18px;border:none;border-radius:24px;
+background:linear-gradient(135deg,#6aa9ff,#8fd3f4);
+color:#fff;font-size:18px;font-weight:600;
+box-shadow:0 10px 30px rgba(106,169,255,.5);
+}
+
+/* SUCCESS */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);
+display:flex;align-items:center;justify-content:center;flex-direction:column;
+opacity:0;pointer-events:none;transition:.4s}
+.overlay.show{opacity:1;pointer-events:auto}
+.check{width:120px;height:120px;border-radius:50%;
+background:#6aa9ff;color:#fff;font-size:64px;
+display:flex;align-items:center;justify-content:center}
+.confetti{position:absolute;width:8px;height:14px;background:red;animation:fall 3s linear infinite}
+@keyframes fall{0%{transform:translateY(-100px)}100%{transform:translateY(500px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="page" id="page1">
+<div class="list">
+<div class="phone-card"><img src="https://i.ibb.co/ch7g2dN7/1c015233861b325ee9491e17205698ab.jpg"></div>
+<div class="phone-card"><img src="https://i.ibb.co/5hh2Bcqj/8a310315ac5afc1d044502f35207ef37.jpg"></div>
+<div class="phone-card"><img src="https://i.ibb.co/dJgFFgG1/9a5db7176922acec13050de480c3c832.jpg"></div>
+<div class="phone-card"><img src="https://i.ibb.co/C5QVv3JD/78acfa16d0f1da5549941f6eb8b6e91d.jpg"></div>
+<div class="phone-card"><img src="https://i.ibb.co/RGG4ddzx/630d8108402e4d9fa4b340a102472f7f.jpg"></div>
+<div class="phone-card"><img src="https://i.ibb.co/4wcHsRQt/d8ef34b70ebdaaa7be4692c9283c08f0.jpg"></div>
+</div>
+</div>
+
+<div class="page hidden" id="page2">
+<img id="bigPhone" class="phone-big">
+<div class="storage">
+<div class="pill active">256 ГБ</div>
+<div class="pill">512 ГБ</div>
+<div class="pill">1 ТБ</div>
+</div>
+<div class="slider-wrap">
+<div class="slider-value" id="val">24</div>
+<input type="range" min="8" max="36" value="24" id="range">
+</div>
+<button id="go">Get insights</button>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="check">✓</div>
+</div>
+</div>
+
+<script>
+const cards=document.querySelectorAll('.phone-card');
+const page1=document.getElementById('page1');
+const page2=document.getElementById('page2');
+const big=document.getElementById('bigPhone');
+cards.forEach(c=>{
+c.onclick=()=>{
+cards.forEach(x=>x.classList.remove('active'));
+c.classList.add('active');
+big.src=c.querySelector('img').src;
+page1.classList.add('hidden');
+page2.classList.remove('hidden');
+}
+})
+document.querySelectorAll('.pill').forEach(p=>{
+p.onclick=()=>{
+document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+p.classList.add('active');
+}
+})
+const r=document.getElementById('range');
+const v=document.getElementById('val');
+r.oninput=()=>v.textContent=r.value;
+
+document.getElementById('go').onclick=()=>{
+document.getElementById('overlay').classList.add('show');
+for(let i=0;i<40;i++){
+let d=document.createElement('div');
+d.className='confetti';
+d.style.left=Math.random()*390+'px';
+d.style.background=`hsl(${Math.random()*360},80%,60%)`;
+document.querySelector('.app').appendChild(d);
+}
+}
+</script>
+</body>
+</html>
+"""
+display(HTML(html))
